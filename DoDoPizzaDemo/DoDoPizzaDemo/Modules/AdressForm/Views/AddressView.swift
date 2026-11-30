@@ -35,8 +35,6 @@ class AddressView: UIView {
         return stack
     }()
     
-    
-    
     override init(frame: CGRect) {
         super .init(frame: frame)
         setupViews()
@@ -48,13 +46,11 @@ class AddressView: UIView {
         fatalError("init(coder:) has not been implemented")
     }
     
-    
     private func setupViews() {
         self.addSubview(stackView)
         stackView.addArrangedSubview(discriptionLabel)
         stackView.addArrangedSubview(addressTextField)
     }
-    
     
     private func setupConstraints() {
         stackView.snp.makeConstraints { make in

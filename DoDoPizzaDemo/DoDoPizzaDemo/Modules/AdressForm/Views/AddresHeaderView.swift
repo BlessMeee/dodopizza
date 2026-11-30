@@ -4,7 +4,9 @@ import SnapKit
 
 final class AddressHeaderView: UIView {
     
-    private let countryButton: UIButton = {
+    var onMyAddressButtonTap: (() -> Void)?
+    
+    private lazy var countryButton: UIButton = {
         var configuration = UIButton.Configuration.filled()
         
         configuration.title = "Россия"
@@ -15,11 +17,17 @@ final class AddressHeaderView: UIView {
         configuration.baseBackgroundColor = .systemGray6
         configuration.cornerStyle = .capsule
         
-        return UIButton(configuration: configuration)
+        let button = UIButton(
+            configuration: configuration,
+            primaryAction: UIAction { [weak self] _ in
+                print("кнопка нажата")
+                self?.onMyAddressButtonTap?()
+            })
+    
+        return button
     }()
     
-    
-    private let myAddressButton: UIButton = {
+    private lazy var myAddressButton: UIButton = {
         var configuration = UIButton.Configuration.filled()
         
         configuration.title = "Мои адреса"
@@ -30,9 +38,14 @@ final class AddressHeaderView: UIView {
         configuration.baseBackgroundColor = .systemGray6
         configuration.cornerStyle = .capsule
         
-        return UIButton(configuration: configuration)
+        
+        let button = UIButton(configuration: configuration, primaryAction: UIAction { [weak self] _ in
+            self?.onMyAddressButtonTap?()
+        }
+        )
+        
+        return button
     }()
-    
     
     private let stackView: UIStackView = {
         let stack = UIStackView()
@@ -42,8 +55,7 @@ final class AddressHeaderView: UIView {
         
         return stack
     }()
-    
-    
+        
     override init(frame: CGRect) {
         super .init(frame: frame)
         setupViews()
@@ -56,12 +68,10 @@ final class AddressHeaderView: UIView {
     }
 }
 
-
 extension AddressHeaderView {
     
     func setupViews() {
         addSubview(stackView)
-        
         
         stackView.addArrangedSubview(countryButton)
         stackView.addArrangedSubview(myAddressButton)
