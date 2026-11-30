@@ -4,7 +4,6 @@ import SnapKit
 
 final class AddressHeaderView: UIView {
     
-    
     var onMyAddressButtonTap: (() -> Void)?
     
     private lazy var countryButton: UIButton = {
@@ -24,11 +23,9 @@ final class AddressHeaderView: UIView {
                 print("кнопка нажата")
                 self?.onMyAddressButtonTap?()
             })
-        
-        
+    
         return button
     }()
-    
     
     private lazy var myAddressButton: UIButton = {
         var configuration = UIButton.Configuration.filled()
@@ -50,7 +47,6 @@ final class AddressHeaderView: UIView {
         return button
     }()
     
-    
     private let stackView: UIStackView = {
         let stack = UIStackView()
         stack.axis = .horizontal
@@ -59,8 +55,7 @@ final class AddressHeaderView: UIView {
         
         return stack
     }()
-    
-    
+        
     override init(frame: CGRect) {
         super .init(frame: frame)
         setupViews()
@@ -73,12 +68,10 @@ final class AddressHeaderView: UIView {
     }
 }
 
-
 extension AddressHeaderView {
     
     func setupViews() {
         addSubview(stackView)
-        
         
         stackView.addArrangedSubview(countryButton)
         stackView.addArrangedSubview(myAddressButton)

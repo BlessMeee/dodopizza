@@ -81,22 +81,16 @@ final class AddressFormViewController: UIViewController {
     func setupViews() {
         view.backgroundColor = .white
         
-        
-        
         view.addSubview(mapView)
         view.addSubview(pinImageView)
         view.addSubview(addressPanelView)
-        
         
         //        view.addSubview(tableView)
         view.addSubview(closeButton)
         view.addSubview(deliverySegmentControl)
     }
     
-    
-    
     func setupConstraints() {
-        
         
         mapView.snp.makeConstraints { make in
             make.top.left.right.equalToSuperview()
@@ -109,7 +103,6 @@ final class AddressFormViewController: UIViewController {
             make.centerY.equalTo(mapView).offset(5)
             make.height.width.equalTo(40)
         }
-        
         
         closeButton.snp.makeConstraints { make in
             make.top.left.equalTo(view.safeAreaLayoutGuide).offset(16)
@@ -128,8 +121,6 @@ final class AddressFormViewController: UIViewController {
             make.bottom.equalTo(view.keyboardLayoutGuide.snp.top)
         }
         
-        
-        
     }
     
     @objc private func segmentChanged(_ sender: UISegmentedControl) {
@@ -142,32 +133,17 @@ final class AddressFormViewController: UIViewController {
             break
         }
     }
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
 }
-
 
 //Отображение геопозиции:
 extension AddressFormViewController {
-    
     
     func fetchAddressFromLocation(_ location: CLLocation, completion: @escaping (String) -> Void) {
         self.geocodeService.fetchAddressFromLocation(location) { addressText in
             completion(addressText)}
     }
     
-    
     func showAddressOnMap(_ addressText: String) {
-        
         
         geocodeService.fetchLocationFromAddress(addressText) { [weak self] location in
             guard let self else { return }
@@ -192,8 +168,6 @@ extension AddressFormViewController {
         mapView.setRegion(region, animated: true)
     }
 }
-
-
 
 extension AddressFormViewController: MKMapViewDelegate {
     

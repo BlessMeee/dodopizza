@@ -14,8 +14,6 @@ class AddressPanelView: UIView {
     let addressHeaderView = AddressHeaderView()
     let addressTypeView = AddressTypeView()
     
-    
-    
     let saveButton = SaveButton()
     
     private let stackView: UIStackView = {
@@ -27,8 +25,6 @@ class AddressPanelView: UIView {
         stack.isLayoutMarginsRelativeArrangement = true
         return stack
     }()
-    
-    
     
     override init(frame: CGRect) {
         super .init(frame: frame)
@@ -74,7 +70,6 @@ class AddressPanelView: UIView {
     }
     
 }
-
 
 extension AddressPanelView {
     @objc func addressTextFieldChanged(_ sender: UITextField) {
