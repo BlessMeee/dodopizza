@@ -1,0 +1,94 @@
+import UIKit
+import SnapKit
+
+final class AddressTypeView: UIView {
+    
+    var homeButton: UIButton = {
+        var configuration = UIButton.Configuration.filled()
+        configuration.title = "Дом"
+        configuration.image = UIImage(systemName: "house.fill")
+        configuration.imagePadding = 6
+        
+        configuration.baseForegroundColor = .black
+        configuration.baseBackgroundColor = .systemGray6
+        configuration.cornerStyle = .capsule
+        
+        return UIButton(configuration: configuration)
+    }()
+    
+    var workButton: UIButton = {
+        var configuration = UIButton.Configuration.filled()
+        configuration.title = "Работа"
+        configuration.image = UIImage(systemName: "briefcase.fill")
+        configuration.imagePadding = 6
+        
+        configuration.baseForegroundColor = .black
+        configuration.baseBackgroundColor = .systemGray6
+        configuration.cornerStyle = .capsule
+        
+        return UIButton(configuration: configuration)
+    }()
+    
+    var otherButton: UIButton = {
+        var configuration = UIButton.Configuration.filled()
+        configuration.title = "Другое"
+        configuration.image = UIImage(systemName: "mappin")
+        configuration.imagePadding = 6
+        
+        configuration.baseForegroundColor = .black
+        configuration.baseBackgroundColor = .systemGray6
+        configuration.cornerStyle = .capsule
+        
+        return UIButton(configuration: configuration)
+    }()
+    
+    private let stackView: UIStackView = {
+        let stack = UIStackView()
+        stack.axis = .horizontal
+        stack.distribution = .equalSpacing
+        stack.alignment = .center
+        
+        return stack
+    }()
+    
+    override init(frame: CGRect) {
+        super .init(frame: frame)
+        setupViews()
+        setupConstraints()
+    }
+    
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+}
+
+
+extension AddressTypeView {
+    
+    func setupViews() {
+        addSubview(stackView)
+        
+        stackView.addArrangedSubview(homeButton)
+        stackView.addArrangedSubview(workButton)
+        stackView.addArrangedSubview(otherButton)
+    }
+    
+    func setupConstraints() {
+        stackView.snp.makeConstraints { make in
+            make.edges.equalToSuperview()
+        }
+        
+        homeButton.snp.makeConstraints { make in
+            make.height.equalTo(36)
+        }
+        
+        workButton.snp.makeConstraints { make in
+            make.height.equalTo(36)
+        }
+        
+        otherButton.snp.makeConstraints { make in
+            make.height.equalTo(36)
+        }
+        
+    }
+}
