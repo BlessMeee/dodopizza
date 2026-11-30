@@ -4,6 +4,7 @@ import SnapKit
 class AddressPanelView: UIView {
     
     var onAddressChanged: ((String) -> Void)?
+    var onMyAddressTap: (() -> Void)?
     
     var timer: Timer?
     var delayValue: Double = 2.0
@@ -34,6 +35,7 @@ class AddressPanelView: UIView {
         
         setupView()
         setupConstraints()
+        observe()
     }
     
     required init?(coder: NSCoder) {
@@ -65,6 +67,10 @@ class AddressPanelView: UIView {
     
     func observe() {
         addressView.addressTextField.addTarget(nil, action: #selector(addressTextFieldChanged(_:)), for: .editingChanged)
+        
+        addressHeaderView.onMyAddressButtonTap = { [weak self] in
+            self?.onMyAddressTap?()
+        }
     }
     
 }

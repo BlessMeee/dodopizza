@@ -59,27 +59,36 @@ final class AddressFormViewController: UIViewController {
         
         return mapView
     }()
- 
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-            setupViews()
-            setupConstraints()
-            showCurrentLocationOnMap()
-        }
+        
+        setupViews()
+        setupConstraints()
+        showCurrentLocationOnMap()
+        observe()
+        
+    }
     
+    func observe() {
+        addressPanelView.onMyAddressTap = { [weak self] in
+            self?.navigateToMyAddresses()
+            
+        }
+    }
     
     
     func setupViews() {
         view.backgroundColor = .white
         
-    
+        
         
         view.addSubview(mapView)
         view.addSubview(pinImageView)
         view.addSubview(addressPanelView)
         
         
-//        view.addSubview(tableView)
+        //        view.addSubview(tableView)
         view.addSubview(closeButton)
         view.addSubview(deliverySegmentControl)
     }
@@ -100,7 +109,7 @@ final class AddressFormViewController: UIViewController {
             make.centerY.equalTo(mapView).offset(5)
             make.height.width.equalTo(40)
         }
-
+        
         
         closeButton.snp.makeConstraints { make in
             make.top.left.equalTo(view.safeAreaLayoutGuide).offset(16)
@@ -134,7 +143,7 @@ final class AddressFormViewController: UIViewController {
         }
     }
     
-
+    
     
     
     
@@ -153,9 +162,9 @@ extension AddressFormViewController {
     
     func fetchAddressFromLocation(_ location: CLLocation, completion: @escaping (String) -> Void) {
         self.geocodeService.fetchAddressFromLocation(location) { addressText in
-        completion(addressText)}
+            completion(addressText)}
     }
-        
+    
     
     func showAddressOnMap(_ addressText: String) {
         
@@ -201,5 +210,15 @@ extension AddressFormViewController: MKMapViewDelegate {
     func mapView(_ mapView: MKMapView, regionWillChangeAnimated animated: Bool) {
         let center = mapView.centerCoordinate
         print("will change ->", center)
+    }
+}
+
+
+//Navigation
+extension AddressFormViewController {
+    
+    func navigateToMyAddresses() {
+        let myAddressesVC = MyAddressesViewController()
+        self.present(myAddressesVC, animated: true)
     }
 }
