@@ -3,6 +3,7 @@ import SnapKit
 
 class AddressPanelView: UIView {
     
+    var onSaveButtonTap: (() -> Void)?
     var onAddressChanged: ((String) -> Void)?
     var onMyAddressTap: (() -> Void)?
     
@@ -67,6 +68,9 @@ class AddressPanelView: UIView {
         addressHeaderView.onMyAddressButtonTap = { [weak self] in
             self?.onMyAddressTap?()
         }
+        
+        saveButton.addAction(UIAction { [weak self] _ in
+            self?.onSaveButtonTap?() }, for: .touchUpInside)
     }
     
 }

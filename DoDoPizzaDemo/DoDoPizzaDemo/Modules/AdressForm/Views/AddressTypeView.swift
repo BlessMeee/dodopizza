@@ -3,6 +3,12 @@ import SnapKit
 
 final class AddressTypeView: UIView {
     
+    private(set) var selectedType: AddressType = .other {
+        didSet {
+            updateButtons()
+        }
+    }
+    
     var homeButton: UIButton = {
         var configuration = UIButton.Configuration.filled()
         configuration.title = "Дом"
@@ -12,6 +18,8 @@ final class AddressTypeView: UIView {
         configuration.baseForegroundColor = .black
         configuration.baseBackgroundColor = .systemGray6
         configuration.cornerStyle = .capsule
+        
+        configuration.contentInsets = NSDirectionalEdgeInsets (top: 8, leading: 18, bottom: 8, trailing: 18)
         
         return UIButton(configuration: configuration)
     }()
@@ -26,6 +34,8 @@ final class AddressTypeView: UIView {
         configuration.baseBackgroundColor = .systemGray6
         configuration.cornerStyle = .capsule
         
+        configuration.contentInsets = NSDirectionalEdgeInsets (top: 8, leading: 18, bottom: 8, trailing: 18)
+        
         return UIButton(configuration: configuration)
     }()
     
@@ -38,6 +48,8 @@ final class AddressTypeView: UIView {
         configuration.baseForegroundColor = .black
         configuration.baseBackgroundColor = .systemGray6
         configuration.cornerStyle = .capsule
+        
+        configuration.contentInsets = NSDirectionalEdgeInsets (top: 8, leading: 18, bottom: 8, trailing: 18)
         
         return UIButton(configuration: configuration)
     }()
@@ -55,6 +67,8 @@ final class AddressTypeView: UIView {
         super .init(frame: frame)
         setupViews()
         setupConstraints()
+        updateButtons()
+        setupActions()
     }
     
     required init?(coder: NSCoder) {
@@ -91,4 +105,27 @@ extension AddressTypeView {
         }
         
     }
+}
+
+extension AddressTypeView {
+    
+    func updateButtons() {
+        homeButton.configuration?.baseBackgroundColor = selectedType == .home ? .systemOrange : .systemGray6
+        
+        workButton.configuration?.baseBackgroundColor = selectedType == .work ? .systemOrange : .systemGray6
+        
+        otherButton.configuration?.baseBackgroundColor = selectedType == .other ? .systemOrange : .systemGray6
+    }
+    
+    func setupActions() {
+        homeButton.addAction(UIAction { [weak self] _ in
+            self?.selectedType = .home }, for: .touchUpInside)
+        
+        workButton.addAction(UIAction { [weak self] _ in
+            self?.selectedType = .work }, for: .touchUpInside)
+        
+        otherButton.addAction(UIAction { [weak self] _ in
+            self?.selectedType = .other }, for: .touchUpInside)
+    }
+    
 }
