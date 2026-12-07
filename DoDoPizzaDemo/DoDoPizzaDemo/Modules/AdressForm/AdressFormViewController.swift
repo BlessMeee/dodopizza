@@ -6,8 +6,11 @@ import CoreLocation
 
 final class AddressFormViewController: UIViewController {
     
+    private let myAddressesService = MyAddressesService()
+    
     private let locationService = LocationService()
     private var geocodeService = GeocodeService()
+    private var currentAddress: GeocodedAddress?
     
     let addressPanelView = AddressPanelView()
     
@@ -73,7 +76,10 @@ final class AddressFormViewController: UIViewController {
     func observe() {
         addressPanelView.onMyAddressTap = { [weak self] in
             self?.navigateToMyAddresses()
-            
+        }
+        
+        addressPanelView.onSaveButtonTap = { [ weak self] in
+            self?.saveAddress()
         }
     }
     
@@ -138,9 +144,9 @@ final class AddressFormViewController: UIViewController {
 //Отображение геопозиции:
 extension AddressFormViewController {
     
-    func fetchAddressFromLocation(_ location: CLLocation, completion: @escaping (String) -> Void) {
-        self.geocodeService.fetchAddressFromLocation(location) { addressText in
-            completion(addressText)}
+    func fetchAddressFromLocation(_ location: CLLocation, completion: @escaping (GeocodedAddress) -> Void) {
+        self.geocodeService.fetchAddressFromLocation(location) { address in
+            completion(address)}
     }
     
     func showAddressOnMap(_ addressText: String) {
@@ -177,8 +183,10 @@ extension AddressFormViewController: MKMapViewDelegate {
         
         let location = CLLocation(latitude: center.latitude, longitude: center.longitude)
         
-        fetchAddressFromLocation(location) { addressText in
-            self.addressPanelView.update(addressText) }
+        fetchAddressFromLocation(location) { [weak self] address in
+            self?.currentAddress = address
+            self?.addressPanelView.update(address.formattedAddress)
+        }
     }
     
     func mapView(_ mapView: MKMapView, regionWillChangeAnimated animated: Bool) {
@@ -194,5 +202,45 @@ extension AddressFormViewController {
     func navigateToMyAddresses() {
         let myAddressesVC = MyAddressesViewController()
         self.present(myAddressesVC, animated: true)
+    }
+}
+
+extension AddressFormViewController {
+    
+    private func saveAddress() {
+        
+        print("Город:", currentAddress?.city ?? "nil")
+        print("Улица:", currentAddress?.street ?? "nil")
+        print("Дом:", currentAddress?.house ?? "nil")
+        
+        guard let currentAddress = currentAddress,
+              let city = currentAddress.city,
+              let street = currentAddress.street else {
+            print("Не удалось определить адрес")
+            return
+        }
+
+        let house = currentAddress.house ?? ""
+
+        let addressType = addressPanelView.addressTypeView.selectedType
+        
+        let details = addressPanelView.deliveryDetailView
+        
+        let entrance = details.entranceTextField.text
+        let intercom = details.intercomTextField.text
+        let floor = details.floorTextField.text
+        let apartment = details.apartmentTextField.text
+        let comment = details.deliveryInstructions.text
+        
+        let address = Address(id: UUID(), type: addressType, city: city, street: street, house: house, apartment: apartment, entrance: entrance, floor: floor, intercom: intercom, comment: comment)
+        
+        print(address)
+        
+        do {
+            try myAddressesService.addAddresses(address)
+            print("Адрес успешно сохранен")
+        } catch {
+            print("Ошибка сохранения:")
+        }
     }
 }

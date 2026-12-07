@@ -35,43 +35,22 @@ class GeocodeService {
     
     
     
-    func fetchAddressFromLocation(_ location: CLLocation, completion: @escaping (String) -> Void) {
+    func fetchAddressFromLocation(_ location: CLLocation, completion: @escaping (GeocodedAddress) -> Void) {
         geoCoder.reverseGeocodeLocation(location, preferredLocale: Locale(identifier: "ru_RU")) {
             placemarks, error in
             
-            if let place = placemarks?.first {
-                print(place.country ?? "")
-                print(place.administrativeArea ?? "")
-                print(place.locality ?? "")
-                
-                print(place.name ?? "") //Манеж
-                print(place.subAdministrativeArea ?? "")
-                print(place.subLocality ?? "") //Tverskoy District
-                print(place.thoroughfare ?? "") //Манежная улица
-                print(place.subThoroughfare ?? "")
-                
-                var address: [String] = []
-                
-                if let locality = place.locality { //
-                    address += [locality]
-                }
-                
-                
-                if let thoroughfare = place.thoroughfare {
-                    address += [thoroughfare]
-                }
-                
-                if let subThoroughfare = place.subThoroughfare {
-                    address += [subThoroughfare]
-                }
-                
-                let result = address.joined(separator: ", ")
-                
-               completion(result)
-                
-                
-                print("->", result)
+            if let error = error {
+                print(error.localizedDescription)
+                return
             }
+            
+            guard let place = placemarks?.first else {
+                return
+            }
+            
+            let address = GeocodedAddress(city: place.locality, street: place.thoroughfare, house: place.subThoroughfare)
+            
+            completion(address)
         }
     }
 }
