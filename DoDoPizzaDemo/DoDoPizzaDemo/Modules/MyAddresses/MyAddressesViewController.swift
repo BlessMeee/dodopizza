@@ -5,6 +5,7 @@ class MyAddressesViewController: UIViewController {
     
     private let myAddressesService = MyAddressesService()
     private var addresses: [Address] = []
+    var onAddressSelected: ((Address) -> Void)?
     
     private lazy var closeButton: UIButton = {
         var configuration = UIButton.Configuration.gray()
@@ -24,7 +25,9 @@ class MyAddressesViewController: UIViewController {
         configuration.baseForegroundColor = .systemOrange
         configuration.cornerStyle = .capsule
 
-        let button = UIButton(configuration: configuration, primaryAction: .none)
+        let button = UIButton(configuration: configuration, primaryAction: UIAction { [weak self] _ in
+            self?.toggleEditingMode() })
+        
         return button
     }()
     
@@ -94,6 +97,7 @@ class MyAddressesViewController: UIViewController {
 
 
 extension MyAddressesViewController: UITableViewDataSource, UITableViewDelegate {
+    
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return addresses.count
     }
@@ -108,6 +112,34 @@ extension MyAddressesViewController: UITableViewDataSource, UITableViewDelegate 
         return cell
     }
     
+    func tableView(_ tableView: UITableView, canEditRowAt indexPath: IndexPath) -> Bool {
+        return true
+    }
+    
+    func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
+        guard editingStyle == .delete else { return }
+        
+        let address = addresses[indexPath.row]
+        
+        do {
+            try myAddressesService.deleteAddress(id: address.id)
+            addresses.remove(at: indexPath.row)
+            tableView.deleteRows(at: [indexPath], with: .automatic)
+        } catch {
+            print("Ошибка удаления:", error)
+        }
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        guard !tableView.isEditing else { return }
+        
+        let address = addresses[indexPath.row]
+        
+        onAddressSelected?(address)
+        
+        dismiss(animated: true)
+    }
+    
     
 }
 
@@ -120,6 +152,15 @@ extension MyAddressesViewController {
         } catch {
             print(error.localizedDescription)
         }
+    }
+}
+
+extension MyAddressesViewController {
+    
+    private func toggleEditingMode() {
+        tableView.setEditing(!tableView.isEditing, animated: true)
+        
+        changeButton.setTitle(tableView.isEditing ? "Готово" : "Изменить", for: .normal)
     }
 }
 

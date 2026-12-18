@@ -11,6 +11,7 @@ final class AddressFormViewController: UIViewController {
     private let locationService = LocationService()
     private var geocodeService = GeocodeService()
     private var currentAddress: GeocodedAddress?
+    private var selectedAddressId: UUID?
     
     let addressPanelView = AddressPanelView()
     
@@ -201,6 +202,11 @@ extension AddressFormViewController {
     
     func navigateToMyAddresses() {
         let myAddressesVC = MyAddressesViewController()
+        
+        myAddressesVC.onAddressSelected = { [weak self] address in
+            self?.fillAddressForm(with: address )
+        }
+        
         self.present(myAddressesVC, animated: true)
     }
 }
@@ -242,5 +248,25 @@ extension AddressFormViewController {
         } catch {
             print("Ошибка сохранения:")
         }
+    }
+}
+
+extension AddressFormViewController {
+    
+    private func fillAddressForm(with address: Address) {
+        selectedAddressId = address.id
+        let addressText = "\(address.city), \(address.street), \(address.house)"
+        addressPanelView.update(addressText)
+        
+        let details = addressPanelView.deliveryDetailView
+        addressPanelView.addressTypeView.selectType(address.type)
+        
+        details.apartmentTextField.text = address.apartment
+        details.entranceTextField.text = address.entrance
+        details.floorTextField.text = address.floor
+        details.intercomTextField.text = address.intercom
+        details.deliveryInstructions.text = address.comment
+        
+        showAddressOnMap(addressText)
     }
 }
