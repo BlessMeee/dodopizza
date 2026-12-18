@@ -128,4 +128,8 @@ extension AddressTypeView {
             self?.selectedType = .other }, for: .touchUpInside)
     }
     
+    func selectType(_ type: AddressType) {
+        selectedType = type
+    }
+    
 }

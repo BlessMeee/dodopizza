@@ -13,7 +13,13 @@ final class MyAddressesService {
     
     func addAddresses(_ address: Address) throws {
         var addresses = try getAddresses()
+        
+        if address.type != .other {
+            addresses.removeAll { $0.type == address.type }
+        }
+        
         addresses.append(address)
+        
         try userDefaultService.save(addresses, forKey: key)
     }
     
