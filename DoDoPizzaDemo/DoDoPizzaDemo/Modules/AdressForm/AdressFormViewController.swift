@@ -242,6 +242,8 @@ extension AddressFormViewController {
         
         print(address)
         
+        
+        
         do {
             try myAddressesService.addAddresses(address)
             print("Адрес успешно сохранен")
@@ -258,14 +260,14 @@ extension AddressFormViewController {
         let addressText = "\(address.city), \(address.street), \(address.house)"
         addressPanelView.update(addressText)
         
-        let details = addressPanelView.deliveryDetailView
+        let detailView = addressPanelView.deliveryDetailView
         addressPanelView.addressTypeView.selectType(address.type)
         
-        details.apartmentTextField.text = address.apartment
-        details.entranceTextField.text = address.entrance
-        details.floorTextField.text = address.floor
-        details.intercomTextField.text = address.intercom
-        details.deliveryInstructions.text = address.comment
+        detailView.apartmentTextField.text = address.apartment
+        detailView.entranceTextField.text = address.entrance
+        detailView.floorTextField.text = address.floor
+        detailView.intercomTextField.text = address.intercom
+        detailView.deliveryInstructions.text = address.comment
         
         showAddressOnMap(addressText)
     }

@@ -18,9 +18,13 @@ final class MyAddressesService {
             addresses.removeAll { $0.type == address.type }
         }
         
-        addresses.append(address)
-        
-        try userDefaultService.save(addresses, forKey: key)
+        if addresses.contains(address) {
+            return
+        } else {
+            addresses.append(address)
+            
+            try userDefaultService.save(addresses, forKey: key)
+        }
     }
     
     func deleteAddress(id: UUID) throws {
