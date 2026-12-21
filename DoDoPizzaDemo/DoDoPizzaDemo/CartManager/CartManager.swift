@@ -1,8 +1,21 @@
 import Foundation
 
-final class CartManager {
-    static let shared = CartManager()
+protocol CartManagerProtocol {
     
+    var totalPrice: Int { get }
+    var totalCount: Int { get }
+    var products: [CartItem] { get }
+    
+    func addProduct(_ item: CartItem)
+    func deleteProduct(_ item: CartItem)
+    func updateQuantity(at index: Int, quantity: Int)
+}
+
+final class CartManager: CartManagerProtocol {
+    
+
+    
+    // MARK: - Properties
     var totalPrice: Int {
         return products.reduce(0) { $0 + $1.product.price * $1.quantity}
     }
@@ -13,8 +26,6 @@ final class CartManager {
             }
         }
     
-    private init() {}
-    
     private(set) var products: [CartItem] = [] {
         didSet {
             NotificationCenter.default.post(
@@ -23,19 +34,18 @@ final class CartManager {
                    )
         }
     }
+    // MARK: - Initialization
+    init() {}
+}
+    // MARK: - Public Methods
         
-    
-    
-    
+extension CartManager {
     func addProduct(_ item: CartItem) {
         products.append(item)
-        
-
     }
     
     func deleteProduct(_ item: CartItem) {
-        //products.remove(at: index)
-        
+
         for (index, product) in products.enumerated() {
             
             if product == item {
@@ -45,7 +55,6 @@ final class CartManager {
             }
         }
     }
-    
     
     func updateQuantity(at index: Int, quantity: Int) {
         guard products.indices.contains(index) else { return }

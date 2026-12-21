@@ -3,9 +3,12 @@ import SnapKit
 
 
 final class AddressHeaderView: UIView {
-    
+
+    // MARK: - Callbacks
     var onMyAddressButtonTap: (() -> Void)?
     
+    // MARK: - UI Components
+    //1
     private lazy var countryButton: UIButton = {
         var configuration = UIButton.Configuration.filled()
         
@@ -26,7 +29,7 @@ final class AddressHeaderView: UIView {
     
         return button
     }()
-    
+    //2
     private lazy var myAddressButton: UIButton = {
         var configuration = UIButton.Configuration.filled()
         
@@ -46,7 +49,7 @@ final class AddressHeaderView: UIView {
         
         return button
     }()
-    
+    //3
     private let stackView: UIStackView = {
         let stack = UIStackView()
         stack.axis = .horizontal
@@ -55,7 +58,7 @@ final class AddressHeaderView: UIView {
         
         return stack
     }()
-        
+    // MARK: - Initialization
     override init(frame: CGRect) {
         super .init(frame: frame)
         setupViews()
@@ -68,16 +71,18 @@ final class AddressHeaderView: UIView {
     }
 }
 
+
+    // MARK: - Layout
 extension AddressHeaderView {
     
-    func setupViews() {
+    private func setupViews() {
         addSubview(stackView)
         
         stackView.addArrangedSubview(countryButton)
         stackView.addArrangedSubview(myAddressButton)
     }
     
-    func setupConstraints() {
+    private func setupConstraints() {
         stackView.snp.makeConstraints { make in
             make.edges.equalToSuperview()
         }

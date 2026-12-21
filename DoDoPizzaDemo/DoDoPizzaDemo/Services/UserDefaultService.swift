@@ -1,9 +1,18 @@
 import Foundation
 
-final class UserDefaultService {
-    
+protocol UserDefaultServiceProtocol {
+    func save<T: Encodable>(_ value: T, forKey key: String) throws
+    func load<T: Decodable>(_ type: T.Type, forKey key: String) throws -> T?
+    func remove(forKey key: String)
+}
+
+final class UserDefaultService: UserDefaultServiceProtocol {
+
+    // MARK: - Properties
     private let defaults = UserDefaults.standard
-    
+}
+    // MARK: - Public Methods
+extension UserDefaultService {
     func save<T: Encodable>(_ value: T, forKey key: String) throws {
         let data = try JSONEncoder().encode(value)
         defaults.set(data, forKey: key)

@@ -1,14 +1,24 @@
 import Foundation
 import CoreLocation
 
-class GeocodeService {
+protocol GeocodeServiceProtocol {
+    func fetchLocationFromAddress(_ addressText: String, completion: @escaping (CLLocation) -> Void)
     
-    var geoCoder = CLGeocoder()
+    func fetchAddressFromLocation(_ location: CLLocation, completion: @escaping (GeocodedAddress) -> Void)
+}
+
+final class GeocodeService: GeocodeServiceProtocol {
     
+    // MARK: - Properties
+    let geoCoder = CLGeocoder()
+}
+
+    // MARK: - Public Methods
+    extension GeocodeService {
     
+//1
     func fetchLocationFromAddress(_ addressText: String, completion: @escaping (CLLocation) -> Void) {
         
-        let adrressString = addressText
         geoCoder.geocodeAddressString(addressText) { (placemarks, error) in
             if let error = error {
                 print("Geocoding error: \(error.localizedDescription)")
@@ -34,7 +44,7 @@ class GeocodeService {
     }
     
     
-    
+//2
     func fetchAddressFromLocation(_ location: CLLocation, completion: @escaping (GeocodedAddress) -> Void) {
         geoCoder.reverseGeocodeLocation(location, preferredLocale: Locale(identifier: "ru_RU")) {
             placemarks, error in

@@ -1,16 +1,18 @@
 import UIKit
 import SnapKit
 
-class ProductOptionsCell: UITableViewCell {
+final class ProductOptionsCell: UITableViewCell {
     
+    // MARK: - Properties
     static let reuseId = "ProductOptionsCell"
-    
     private var values: [String] = []
-    
     private var selectedIndex = 0
     
+    // MARK: - Callbacks
     var onSelected: ((String) -> Void)?
     
+    // MARK: - UI Components
+    //1
     private let selectedItem: UIView = {
         let view = UIView()
         view.backgroundColor = .white
@@ -18,9 +20,9 @@ class ProductOptionsCell: UITableViewCell {
         view.isUserInteractionEnabled = false
         return view
     }()
-    
-    lazy var collectionView: UICollectionView = {
-       let layout = UICollectionViewFlowLayout()
+    //2
+    private lazy var collectionView: UICollectionView = {
+        let layout = UICollectionViewFlowLayout()
         layout.scrollDirection = .horizontal
         layout.minimumLineSpacing = 0
         layout.sectionInset = .zero
@@ -34,13 +36,12 @@ class ProductOptionsCell: UITableViewCell {
         collectionView.layer.cornerRadius = 20
         collectionView.clipsToBounds = true
         
-        
         return collectionView
     }()
     
+    // MARK: - Initialization
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super .init(style: style, reuseIdentifier: reuseIdentifier)
-        
         setupViews()
         setupConstraints()
         
@@ -49,44 +50,47 @@ class ProductOptionsCell: UITableViewCell {
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
+}
     
-    
-    func setupViews() {
+    // MARK: - Update UI
+extension ProductOptionsCell {
+    func update(_ option: ProductOption) {
+        values = option.values
+        selectedIndex = 0
+        collectionView.reloadData()
+    }
+}
+
+    // MARK: - Layout
+extension ProductOptionsCell {
+    //1
+    private func setupViews() {
         contentView.addSubview(collectionView)
         contentView.addSubview(selectedItem)
     }
-    
-    func setupConstraints() {
+    //2
+    private func setupConstraints() {
         collectionView.snp.makeConstraints { make in
             make.edges.equalTo(contentView)
             make.height.equalTo(40)
         }
     }
-    
-    func update(_ option: ProductOption) {
-        values = option.values
-        selectedIndex = 0
-        collectionView.reloadData()
-        
-    }
-    
-    
-    
 }
 
-
+    // MARK: - CollectionView Delegate & DataSource
 extension ProductOptionsCell: UICollectionViewDelegate, UICollectionViewDataSource,  UICollectionViewDelegateFlowLayout  {
+    //1
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         return values.count
     }
-    
+    //2
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: ProductOptionCollectionCell.reuseId, for: indexPath) as! ProductOptionCollectionCell
         cell.update(values[indexPath.item])
         cell.update(isSelected: indexPath.item == selectedIndex)
         return cell
     }
-    
+    //3
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
         let count = values.count
         guard count > 0 else {
@@ -95,12 +99,10 @@ extension ProductOptionsCell: UICollectionViewDelegate, UICollectionViewDataSour
         let width = collectionView.bounds.width / CGFloat(count)
         return CGSize(width: width, height: 36)
     }
-    
+    //4
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         selectedIndex = indexPath.item
         collectionView.reloadData()
         onSelected?(values[indexPath.item])
     }
-    
-    
 }

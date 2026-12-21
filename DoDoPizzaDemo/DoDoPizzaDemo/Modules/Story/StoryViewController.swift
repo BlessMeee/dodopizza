@@ -1,31 +1,37 @@
 import UIKit
 import SnapKit
 
-class StoryViewController: UIViewController {
-    
+final class StoryViewController: UIViewController {
+//MARK: - Properties
     private var story : Story?
     
-    
+//MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
-        
         setupViews()
         setupConstraints()
-        
     }
-    
-    func setupViews() {
-        view.backgroundColor = .systemPink
-    }
-    
-    func setupConstraints() {
-        
-    }
-    
+}
+
+//MARK: - Update UI
+extension StoryViewController {
     func update (_ story: Story) {
         self.story = story
     }
-    
-    
 }
- 
+
+//MARK: - Layout
+extension StoryViewController {
+    //1
+    private func setupViews() {
+        view.backgroundColor = .systemPink
+    }
+    //2
+    private func setupConstraints() {
+    }
+}
+
+
+
+
+

@@ -1,15 +1,17 @@
 import UIKit
 import SnapKit
-class EmptyCell: UITableViewCell {
 
+final class EmptyCell: UITableViewCell {
+    // MARK: - Properties
     static let reuseId = "EmptyCell"
-
-    var containerView: UIView = {
+    // MARK: - UI Components
+    private let containerView: UIView = {
         let view = UIView()
         view.backgroundColor = .clear
         return view
     }()
     
+    // MARK: - Initialization
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super .init(style: style, reuseIdentifier: reuseIdentifier)
         setupViews()
@@ -20,12 +22,16 @@ class EmptyCell: UITableViewCell {
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
+}
     
-    
+    // MARK: - Layout
+
+extension EmptyCell {
+    //1
     private func setupViews() {
         contentView.addSubview(containerView)
     }
-    
+    //2
     private func setupConstraints() {
         containerView.snp.makeConstraints { make in
             make.edges.equalTo(contentView)

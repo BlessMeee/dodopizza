@@ -2,16 +2,17 @@ import Foundation
 import UIKit
 import SnapKit
 
-class AddressView: UIView {
+final class AddressView: UIView {
     
-    private var discriptionLabel: UILabel = {
+    // MARK: - UI Components
+    private let discriptionLabel: UILabel = {
         let label = UILabel()
         label.text = "Город, улица и дом"
         label.font = UIFont.systemFont(ofSize: 13, weight: .thin)
         return label
     }()
     
-    lazy var addressTextField: UITextField = {
+    private(set) lazy var addressTextField: UITextField = {
         let textField = UITextField()
         textField.placeholder = "Ваш адрес"
         textField.heightAnchor.constraint(equalToConstant: 24).isActive = true
@@ -34,7 +35,7 @@ class AddressView: UIView {
         
         return stack
     }()
-    
+    // MARK: - Initialization
     override init(frame: CGRect) {
         super .init(frame: frame)
         setupViews()
@@ -45,7 +46,10 @@ class AddressView: UIView {
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
+}
     
+    // MARK: - Layout
+extension AddressView {
     private func setupViews() {
         self.addSubview(stackView)
         stackView.addArrangedSubview(discriptionLabel)
@@ -62,6 +66,7 @@ class AddressView: UIView {
     }
 }
 
+//MARK: - UITextFieldDelegate
 extension AddressView: UITextFieldDelegate {
     
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {

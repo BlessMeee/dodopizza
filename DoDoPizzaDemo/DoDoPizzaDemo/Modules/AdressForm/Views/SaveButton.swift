@@ -1,9 +1,8 @@
 import UIKit
 
 final class SaveButton: UIButton {
-    
-    
-    
+
+    // MARK: - Initialization
     override init(frame: CGRect) {
         super .init(frame: frame)
         
@@ -15,6 +14,11 @@ final class SaveButton: UIButton {
         fatalError("init(coder:) has not been implemented")
     }
     
+}
+
+extension SaveButton {
+    
+    // MARK: - Layout
     func setupCommonInit() {
         self.backgroundColor = .orange
         
@@ -27,4 +31,3 @@ final class SaveButton: UIButton {
         self.heightAnchor.constraint(equalToConstant: 45).isActive = true
     }
 }
-

@@ -2,33 +2,95 @@
 import UIKit
 import SnapKit
 
-final class MenuViewController: UIViewController {
+
+/*
+ Responsibilities:
+ 
+ Clean Architecture
+ scalability (SRP - 1 object = 1 responsibility)
+ maintability (LoB - 1 responsibility = 1 container)
+ testability (DIP - dependency inversion, POP)
+ 
+ */
+
+/*
+ All dependecies (services) container
+ Global interface to services
+ */
+
+//MARK: - Configurator
+final class MenuConfigurator {
     
+    static func configure() -> MenuViewController {
+        
+        let productService = di.productService
+        let categoryService = di.categoryService
+        let promoService = di.promoService
+        let storyService = di.storyService
+        let cartManager = di.cartManager
+        
+        let viewController = MenuViewController.init(
+            productService: productService,
+            categoryService: categoryService,
+            promoService: promoService,
+            storyService: storyService,
+            cartManager: cartManager)
+        
+        return viewController
+    }
+}
 
-    private let productService = ProductService()
-    private let categoryService = CategoryService()
-    private let promoService = PromoService()
-    private let storyService = StoryService()
-
+final class MenuViewController: UIViewController {
+//MARK: - Dependencies
+    
+    private let productService: ProductServiceProtocol
+    private let categoryService: CategoryServiceProtocol
+    private let promoService: PromoServiceProtocol
+    private let storyService: StoryServiceProtocol
+    private let cartManager: CartManagerProtocol
+  
+ //MARK: - Properties
+    
     private var products: [Product] = []
     private var categories: [Category] = []
     private var promos: [Promo] = []
     private var stories: [Story] = []
     
+//MARK: - Initialization
+    
+    init(productService: ProductServiceProtocol,
+         categoryService: CategoryServiceProtocol,
+         promoService: PromoServiceProtocol,
+         storyService: StoryServiceProtocol,
+         cartManager: CartManagerProtocol) {
+        self.productService = productService
+        self.categoryService = categoryService
+        self.promoService = promoService
+        self.storyService = storyService
+        self.cartManager = cartManager
+        
+        super.init(nibName: nil, bundle: nil)
+    }
+    
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
+//MARK: - UI Components
+//1
     private lazy var adressButton: UIButton = {
-
         var configuration = UIButton.Configuration.plain()
-
         configuration.title = "Укажите адрес"
         configuration.baseForegroundColor = .black
         configuration.contentInsets = NSDirectionalEdgeInsets(
             top: 0, leading: 56, bottom: 0, trailing: 8
         )
-
+        
         let button = UIButton(configuration: configuration, primaryAction: UIAction { _ in
-            self.navigateToAddressFormScreen()
+            self.addressButtonTap()
+            //self.navigateToAddressFormScreen()
         })
-
+        
         let iconView = UIImageView(
             image: UIImage(systemName: "fork.knife")
         )
@@ -49,8 +111,8 @@ final class MenuViewController: UIViewController {
 
         return button
     }()
-
     
+//2
     private lazy var cartButton: UIButton = {
        
         var configuration = UIButton.Configuration.filled()
@@ -60,7 +122,6 @@ final class MenuViewController: UIViewController {
         configuration.buttonSize = .large
         let image = UIImage(named: "basket")?.withRenderingMode(.alwaysTemplate)
        
-
         let size = CGSize(width: 20, height: 20)
         let renderer = UIGraphicsImageRenderer(size: size)
 
@@ -69,23 +130,19 @@ final class MenuViewController: UIViewController {
         }.withRenderingMode(.alwaysTemplate)
         
         configuration.baseForegroundColor = .white
-               
-
-        
         configuration.imagePlacement = .leading
         configuration.imagePadding = 8
         configuration.titleAlignment = .trailing
         configuration.title = "0 р"
         
-        
         let button = UIButton(configuration: configuration, primaryAction: UIAction { _ in
-            self.navigateToBasketScreen()
+            self.cartButtonTap()
+            //self.navigateToBasketScreen()
         })
         return button
     }()
     
-    
-    
+//3
     private lazy var tableView: UITableView = {
         let tableView = UITableView()
 
@@ -116,44 +173,69 @@ final class MenuViewController: UIViewController {
         return tableView
     }()
 
+//MARK: - lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
-
+        
         setupViews()
         setupConstraints()
         fetchData()
         updateCartButton()
         setupNotifications()
     }
+}
 
-    private func setupViews() {
-        view.backgroundColor = .white
-        view.addSubview(tableView)
-        view.addSubview(adressButton)
-        view.addSubview(cartButton)
+//MARK: - Event Handler
+
+extension MenuViewController {
+    private func addressButtonTap() {
+        self.navigateToAddressFormScreen()
     }
-
-    private func setupConstraints() {
-        adressButton.snp.makeConstraints { make in
-            make.top.equalTo(view.safeAreaLayoutGuide).offset(8)
-            make.leading.equalTo(view.safeAreaLayoutGuide).offset(16)
-            make.height.equalTo(44)
-        }
-        tableView.snp.makeConstraints { make in
-            make.top.equalTo(view.safeAreaLayoutGuide).offset(60)
-            make.left.right.bottom.equalTo(view.safeAreaLayoutGuide)
-        }
-        cartButton.snp.makeConstraints { make in
-            make.right.bottom.equalTo(view.safeAreaLayoutGuide).inset(16)
-        }
-        
-        
+    
+    private func cartButtonTap() {
+        self.navigateToBasketScreen()
     }
+    
+    private func storyCellSelect(story: Story) {
+        self.navigateToStoryScreen(story)
+    }
+    
+    private func promoCellSelect(promo: Promo) {
+        self.navigateToDetailProductScreen(promo)
+    }
+   
+    private func catgoryCellSelect(category: Category) {
+        self.navigateToCategoryRow(category)
+    }
+    
+    private func productCellSelect(product: Product) {
+        navigateToDetailProductScreen(product)
+    }
+}
 
+//MARK: - Update UI
+
+extension MenuViewController {
+
+    private func updateCartButton() {
+        let price = cartManager.totalPrice
+
+        cartButton.configuration?.title = "\(price) ₽"
+        
+        if price == 0 {
+            cartButton.isHidden = true
+        } else {
+            cartButton.isHidden = false
+        }
+    }
+}
+
+//MARK: - Business Logic
+
+extension MenuViewController {
+    
     private func fetchData() {
-        //products = productService.fetchProducts()
-        
-        
+ 
         productService.fetchProducts { result in
             
             switch result {
@@ -176,7 +258,6 @@ final class MenuViewController: UIViewController {
                 print("Ошибка загрузки категорий: \(error)")
             }
         }
-            
         
         promoService.fetchPromos { result in
             switch result {
@@ -189,9 +270,7 @@ final class MenuViewController: UIViewController {
             }
             
         }
-        
-        
-        
+
         storyService.fetchStories { result in
             switch result {
                 
@@ -203,23 +282,14 @@ final class MenuViewController: UIViewController {
                 print("Ошибка загрузки историй: \(error)")
             }
         }
-        
 
         tableView.reloadData()
     }
-    
-    private func updateCartButton() {
-        let price = CartManager.shared.totalPrice
+}
 
-        cartButton.configuration?.title = "\(price) ₽"
-        
-        if price == 0 {
-            cartButton.isHidden = true
-        } else {
-            cartButton.isHidden = false
-        }
-    }
-    
+//MARK: - Observers
+
+extension MenuViewController {
     private func setupNotifications() {
         NotificationCenter.default.addObserver(
             self,
@@ -234,12 +304,91 @@ final class MenuViewController: UIViewController {
     }
 }
 
+
+//MARK: - Navigation
+
+extension MenuViewController {
+    
+    private func navigateToDetailProductScreen(_ promo: Promo) {
+        guard let product = products.first(where: {$0.image == promo.image}) else {
+            return
+        }
+        let detailVC = DetailProductConfigurator.configure()
+        detailVC.update(product)
+        self.present(detailVC, animated: true)
+    }
+    
+    private func navigateToStoryScreen(_ story: Story) {
+        let storyVC = StoryViewController()
+        self.present(storyVC, animated: true)
+    }
+    
+    private func navigateToDetailProductScreen (_ product: Product) {
+        let detailVC = DetailProductConfigurator.configure()
+        detailVC.update(product)
+        detailVC.onProductAdded = { [weak self] in
+            self?.updateCartButton()
+        }
+        present(detailVC, animated: true)
+    }
+    
+    private func navigateToCategoryRow (_ category: Category) {
+        let indexToScroll = category.indexToScroll
+        let indexPath = IndexPath(row: indexToScroll, section: 3)
+        tableView.scrollToRow(at: indexPath, at: .top, animated: true)
+    }
+    
+    private func navigateToBasketScreen() {
+        let basketVC = CartConfigurator.configure()
+        self.present(basketVC, animated: true)
+    }
+    
+    private func navigateToAddressFormScreen() {
+        let addressFormVC = AddressFormViewConfigurator.configure()
+        
+        addressFormVC.modalPresentationStyle = .fullScreen
+        addressFormVC.modalTransitionStyle = .coverVertical
+        
+        self.present(addressFormVC, animated: true)
+    }
+}
+
+
+//MARK: - Layout
+
+extension MenuViewController {
+    
+    
+    private func setupViews() {
+        view.backgroundColor = .white
+        view.addSubview(tableView)
+        view.addSubview(adressButton)
+        view.addSubview(cartButton)
+    }
+
+    private func setupConstraints() {
+        adressButton.snp.makeConstraints { make in
+            make.top.equalTo(view.safeAreaLayoutGuide).offset(8)
+            make.leading.equalTo(view.safeAreaLayoutGuide).offset(16)
+            make.height.equalTo(44)
+        }
+        tableView.snp.makeConstraints { make in
+            make.top.equalTo(view.safeAreaLayoutGuide).offset(60)
+            make.left.right.bottom.equalTo(view.safeAreaLayoutGuide)
+        }
+        cartButton.snp.makeConstraints { make in
+            make.right.bottom.equalTo(view.safeAreaLayoutGuide).inset(16)
+        }
+    }
+}
+
+//MARK: - TableView Delegate & DataSource
+
 extension MenuViewController: UITableViewDelegate, UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        
         let product = products[indexPath.row]
-        navigateToDetailProductScreen(product)
+        self.productCellSelect(product: product)
     }
     
     func numberOfSections(in tableView: UITableView) -> Int {
@@ -276,7 +425,8 @@ extension MenuViewController: UITableViewDelegate, UITableViewDataSource {
             
             
             cell.onStorySelected = { story in
-                self.navigateToStoryScreen(story)
+                //self.navigateToStoryScreen(story)
+                self.storyCellSelect(story: story)
             }
             cell.update(stories)
             return cell
@@ -290,7 +440,8 @@ extension MenuViewController: UITableViewDelegate, UITableViewDataSource {
             cell.onPromoSelected = { promo in
                 //print("promo in vc ->", promo)
                 
-                self.navigateToDetailProductScreen(promo)
+                self.promoCellSelect(promo: promo)
+                //self.navigateToDetailProductScreen(promo)
                 
             }
             
@@ -303,7 +454,10 @@ extension MenuViewController: UITableViewDelegate, UITableViewDataSource {
                 for: indexPath
             ) as! CategoryCell
             
-            cell.onCategorySelected = { category in self.navigateToCategoryRow(category)}
+            cell.onCategorySelected = { category in
+                self.catgoryCellSelect(category: category)
+                //self.navigateToCategoryRow(category)
+            }
             
             cell.update(categories)
             return cell
@@ -322,59 +476,6 @@ extension MenuViewController: UITableViewDelegate, UITableViewDataSource {
         }
     }
 }
-
-//MARK: - Navigation
-
-extension MenuViewController {
-    
-    func navigateToDetailProductScreen(_ promo: Promo) {
-        guard let product = products.first(where: {$0.image == promo.image}) else {
-            return
-        }
-        let detailVC = DetailProductViewController()
-        detailVC.update(product)
-        self.present(detailVC, animated: true)
-    }
-    
-    func navigateToStoryScreen(_ story: Story) {
-        let storyVC = StoryViewController()
-        self.present(storyVC, animated: true)
-    }
-    
-    func navigateToDetailProductScreen (_ product: Product) {
-        let detailVC = DetailProductViewController()
-        detailVC.update(product)
-        detailVC.onProductAdded = { [weak self] in
-            self?.updateCartButton()
-        }
-
-        present(detailVC, animated: true)
-    }
-    
-    func navigateToCategoryRow (_ category: Category) {
-        
-        let indexToScroll = category.indexToScroll
-        let indexPath = IndexPath(row: indexToScroll, section: 3)
-        
-        tableView.scrollToRow(at: indexPath, at: .top, animated: true)
-    }
-    
-    
-    func navigateToBasketScreen() {
-        let basketVC = CartViewController()
-        self.present(basketVC, animated: true)
-    }
-    
-    
-    func navigateToAddressFormScreen() {
-        let addressFormVC = AddressFormViewController()
-        addressFormVC.modalPresentationStyle = .fullScreen
-        addressFormVC.modalTransitionStyle = .coverVertical
-        self.present(addressFormVC, animated: true)
-    }
-}
-
-
 
 
 

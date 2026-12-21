@@ -3,13 +3,15 @@ import SnapKit
 
 final class AddressTypeView: UIView {
     
+    // MARK: - Properties
     private(set) var selectedType: AddressType = .other {
         didSet {
             updateButtons()
         }
     }
     
-    var homeButton: UIButton = {
+    // MARK: - UI Components
+    private let homeButton: UIButton = {
         var configuration = UIButton.Configuration.filled()
         configuration.title = "Дом"
         configuration.image = UIImage(systemName: "house.fill")
@@ -24,7 +26,7 @@ final class AddressTypeView: UIView {
         return UIButton(configuration: configuration)
     }()
     
-    var workButton: UIButton = {
+    private let workButton: UIButton = {
         var configuration = UIButton.Configuration.filled()
         configuration.title = "Работа"
         configuration.image = UIImage(systemName: "briefcase.fill")
@@ -39,7 +41,7 @@ final class AddressTypeView: UIView {
         return UIButton(configuration: configuration)
     }()
     
-    var otherButton: UIButton = {
+    private let otherButton: UIButton = {
         var configuration = UIButton.Configuration.filled()
         configuration.title = "Другое"
         configuration.image = UIImage(systemName: "mappin")
@@ -62,7 +64,7 @@ final class AddressTypeView: UIView {
         
         return stack
     }()
-    
+    // MARK: - Initialization
     override init(frame: CGRect) {
         super .init(frame: frame)
         setupViews()
@@ -75,11 +77,40 @@ final class AddressTypeView: UIView {
         fatalError("init(coder:) has not been implemented")
     }
 }
-
-
+// MARK: - Update UI
 extension AddressTypeView {
     
-    func setupViews() {
+    private func updateButtons() {
+        homeButton.configuration?.baseBackgroundColor = selectedType == .home ? .systemOrange : .systemGray6
+        
+        workButton.configuration?.baseBackgroundColor = selectedType == .work ? .systemOrange : .systemGray6
+        
+        otherButton.configuration?.baseBackgroundColor = selectedType == .other ? .systemOrange : .systemGray6
+    }
+    
+    func selectType(_ type: AddressType) {
+        selectedType = type
+    }
+}
+
+// MARK: - Observers
+extension AddressTypeView {
+    private func setupActions() {
+        homeButton.addAction(UIAction { [weak self] _ in
+            self?.selectedType = .home }, for: .touchUpInside)
+        
+        workButton.addAction(UIAction { [weak self] _ in
+            self?.selectedType = .work }, for: .touchUpInside)
+        
+        otherButton.addAction(UIAction { [weak self] _ in
+            self?.selectedType = .other }, for: .touchUpInside)
+    }
+}
+
+// MARK: - Layout
+extension AddressTypeView {
+    
+    private func setupViews() {
         addSubview(stackView)
         
         stackView.addArrangedSubview(homeButton)
@@ -87,7 +118,7 @@ extension AddressTypeView {
         stackView.addArrangedSubview(otherButton)
     }
     
-    func setupConstraints() {
+    private func setupConstraints() {
         stackView.snp.makeConstraints { make in
             make.edges.equalToSuperview()
         }
@@ -107,29 +138,3 @@ extension AddressTypeView {
     }
 }
 
-extension AddressTypeView {
-    
-    func updateButtons() {
-        homeButton.configuration?.baseBackgroundColor = selectedType == .home ? .systemOrange : .systemGray6
-        
-        workButton.configuration?.baseBackgroundColor = selectedType == .work ? .systemOrange : .systemGray6
-        
-        otherButton.configuration?.baseBackgroundColor = selectedType == .other ? .systemOrange : .systemGray6
-    }
-    
-    func setupActions() {
-        homeButton.addAction(UIAction { [weak self] _ in
-            self?.selectedType = .home }, for: .touchUpInside)
-        
-        workButton.addAction(UIAction { [weak self] _ in
-            self?.selectedType = .work }, for: .touchUpInside)
-        
-        otherButton.addAction(UIAction { [weak self] _ in
-            self?.selectedType = .other }, for: .touchUpInside)
-    }
-    
-    func selectType(_ type: AddressType) {
-        selectedType = type
-    }
-    
-}

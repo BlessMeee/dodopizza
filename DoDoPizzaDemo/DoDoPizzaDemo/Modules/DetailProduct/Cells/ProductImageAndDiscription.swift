@@ -1,49 +1,26 @@
 import UIKit
 import SnapKit
 
-class ProductDiscription: UITableViewCell {
+final class ProductDiscription: UITableViewCell {
+    // MARK: - Properties
+    static let reuseId = "ProductDiscription"
     
-     static let reuseId = "ProductDiscription"
- //Промо параметры:
-    var promoImage: UIImageView = {
-        let promoImage = UIImageView()
-        promoImage.contentMode = .scaleAspectFit
-        return promoImage
-    }()
-    
-    var promoName: UILabel = {
-        let promoName = UILabel()
-        promoName.font = .boldSystemFont(ofSize: 26)
-        promoName.numberOfLines = 0
-        return promoName
-    }()
-    
-    var promoDiscription: UILabel = {
-        let promoDiscription = UILabel()
-        promoDiscription.font = .systemFont(ofSize: 13)
-        promoDiscription.numberOfLines = 0
-        promoDiscription.textColor = .darkGray
-        return promoDiscription
-    }()
-    
-    
-    
-    
-// Продукт параметры:
-    var productImage: UIImageView = {
+    // MARK: - UI Components
+    //1
+    private let productImage: UIImageView = {
         let productImage = UIImageView()
         productImage.contentMode = .scaleAspectFit
         return productImage
     }()
-    
-    var productName: UILabel = {
+    //2
+    private let productName: UILabel = {
         let productName = UILabel()
         productName.font = .boldSystemFont(ofSize: 26)
         productName.numberOfLines = 0
         return productName
     }()
-    
-    var productDiscription: UILabel = {
+    //3
+    private let productDiscription: UILabel = {
         let productDiscription = UILabel()
         productDiscription.font = .systemFont(ofSize: 13)
         productDiscription.numberOfLines = 0
@@ -51,8 +28,7 @@ class ProductDiscription: UITableViewCell {
         return productDiscription
     }()
     
-    
-    
+    // MARK: - Initialization
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super .init(style: style, reuseIdentifier: reuseIdentifier)
         
@@ -60,24 +36,30 @@ class ProductDiscription: UITableViewCell {
         setupConstraints()
     }
     
-    
-    
-    
-    
-    
-    
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
+}
     
-    func setupViews() {
+    // MARK: - Update UI
+extension ProductDiscription {
+    func update(_ product: Product) {
+        productImage.image = UIImage(named: product.image)
+        productName.text = product.name
+        productDiscription.text = product.detail
+    }
+}
+    // MARK: - Layout
+extension ProductDiscription {
+//1
+    private func setupViews() {
         contentView.addSubview(productImage)
         contentView.addSubview(productName)
         contentView.addSubview(productDiscription)
         
     }
-    
-    func setupConstraints() {
+//2
+    private func setupConstraints() {
         productImage.snp.makeConstraints  { make in
             make.top.equalToSuperview().offset(15)
             make.leading.trailing.equalToSuperview().inset(16)
@@ -96,13 +78,6 @@ class ProductDiscription: UITableViewCell {
         }
         
     }
-    
-    func update(_ product: Product) {
-        productImage.image = UIImage(named: product.image)
-        productName.text = product.name
-        productDiscription.text = product.detail
-    }
-    
-    
 }
+
 

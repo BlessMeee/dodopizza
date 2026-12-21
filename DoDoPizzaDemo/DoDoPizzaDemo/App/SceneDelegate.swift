@@ -19,7 +19,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         }
 
         let window = UIWindow(windowScene: windowScene)
-        window.rootViewController = MenuViewController() //DetailProductViewController()
+        window.rootViewController = MenuConfigurator.configure() //DetailProductViewController()
         
         self.window = window
         window.makeKeyAndVisible()

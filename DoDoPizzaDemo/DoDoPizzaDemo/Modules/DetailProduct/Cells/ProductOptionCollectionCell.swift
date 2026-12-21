@@ -1,11 +1,12 @@
 import UIKit
 import SnapKit
 
-class ProductOptionCollectionCell: UICollectionViewCell {
+final class ProductOptionCollectionCell: UICollectionViewCell {
+    // MARK: - Properties
     static let reuseId = "ProductOptionCollectionCell"
     
-    
-    var nameLabel: UILabel = {
+    // MARK: - UI Components
+    private let nameLabel: UILabel = {
         let label = UILabel()
         label.textAlignment = .center
         label.font = .boldSystemFont(ofSize: 14)
@@ -15,7 +16,7 @@ class ProductOptionCollectionCell: UICollectionViewCell {
         label.clipsToBounds = true
         return label
     }()
-    
+    // MARK: - Initialization
     override init(frame: CGRect) {
         super .init(frame: frame)
         setupViews()
@@ -27,25 +28,29 @@ class ProductOptionCollectionCell: UICollectionViewCell {
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
+}
     
-    func setupViews() {
+    // MARK: - Update UI
+extension ProductOptionCollectionCell {
+    //1
+    func update(_ value: String) {
+        nameLabel.text = value
+    }
+    //2
+    func update(isSelected: Bool) {
+        nameLabel.backgroundColor = isSelected ? .white : .systemGray6
+    }
+}
+    // MARK: - Layout
+extension ProductOptionCollectionCell {
+    private func setupViews() {
         contentView.addSubview(nameLabel)
     }
     
-    func setupConstraints() {
+    private func setupConstraints() {
         nameLabel.snp.makeConstraints { make in
             make.edges.equalTo(contentView)
         }
     }
-    
-    func update(_ value: String) {
-        nameLabel.text = value
-    }
-    
-    func update(isSelected: Bool) {
-        nameLabel.backgroundColor = isSelected ? .white : .systemGray6
-    }
-    
-    
 }
 

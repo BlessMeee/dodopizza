@@ -3,23 +3,24 @@ import UIKit
 import SnapKit
 
 final class PromoCollectionCell: UICollectionViewCell {
-    
+    // MARK: - Properties
     static let reuseId = "PromoCollectionCell"
     
-    let nameLabel: UILabel = {
+    // MARK: - UI Components
+    private let nameLabel: UILabel = {
         let nameLabel = UILabel()
         nameLabel.text = "Пепперони фреш"
         nameLabel.font = .boldSystemFont(ofSize: 14)
         return nameLabel
     }()
     
-    let priceLabel: UILabel = {
+    private let priceLabel: UILabel = {
         let priceLabel = UILabel()
         priceLabel.text = "от 569 р"
         priceLabel.textColor = .lightGray
         return priceLabel
     }()
-
+    
     private let promoImageView: UIImageView = {
         let imageView = UIImageView()
         imageView.contentMode = .scaleAspectFit
@@ -28,18 +29,29 @@ final class PromoCollectionCell: UICollectionViewCell {
         //imageView.backgroundColor = .systemGray5
         return imageView
     }()
-
+    
+    // MARK: - Initialization
     override init(frame: CGRect) {
         super.init(frame: frame)
         setupViews()
         setupConstraints()
         setupStyle()
     }
-
+    
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
+}
 
+    // MARK: - Update UI
+extension PromoCollectionCell {
+    func update(_ promo: Promo) {
+        promoImageView.image = UIImage(named: promo.image)
+    }
+}
+
+    // MARK: - Layout
+extension PromoCollectionCell {
     private func setupViews() {
         contentView.addSubview(promoImageView)
         contentView.addSubview(nameLabel)
@@ -50,7 +62,7 @@ final class PromoCollectionCell: UICollectionViewCell {
         contentView.backgroundColor = .white
         contentView.layer.cornerRadius = 12
         contentView.clipsToBounds = true
-
+        
         layer.shadowColor = UIColor.black.cgColor
         layer.shadowOpacity = 0.15
         layer.shadowOffset = CGSize(width: 0, height: 3)
@@ -58,7 +70,7 @@ final class PromoCollectionCell: UICollectionViewCell {
         layer.masksToBounds = false
         
     }
-
+    
     private func setupConstraints() {
         promoImageView.snp.makeConstraints { make in
             make.top.left.bottom.equalTo(contentView)
@@ -74,9 +86,5 @@ final class PromoCollectionCell: UICollectionViewCell {
             make.top.equalTo(nameLabel.snp.bottom).offset(10)
             make.left.equalTo(promoImageView.snp.right)
         }
-    }
-
-    func update(_ promo: Promo) {
-        promoImageView.image = UIImage(named: promo.image)
     }
 }

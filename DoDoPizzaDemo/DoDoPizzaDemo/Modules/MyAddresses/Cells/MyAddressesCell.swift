@@ -1,12 +1,14 @@
 import UIKit
 import SnapKit
 
-class MyAddressesCell: UITableViewCell {
-    
+final class MyAddressesCell: UITableViewCell {
+    // MARK: - Properties
     static let reuseId = "MyAddressesCell"
     
-    var typeImageView: UIImageView = {
-        var imageView = UIImageView()
+    // MARK: - UI Components
+    //1
+    private let typeImageView: UIImageView = {
+        let imageView = UIImageView()
         imageView.backgroundColor = .systemGray6
         imageView.tintColor = .black
         imageView.contentMode = .center
@@ -15,16 +17,16 @@ class MyAddressesCell: UITableViewCell {
         
         return imageView
     }()
-    
-    var typeLabel: UILabel = {
+    //2
+    private let typeLabel: UILabel = {
         let label = UILabel()
         label.font = .systemFont(ofSize: 16, weight: .semibold)
         label.textColor = .black
         label.numberOfLines = 1
         return label
     }()
-    
-    var addressLabel: UILabel = {
+    //3
+    private let addressLabel: UILabel = {
         let label = UILabel()
         label.font = .systemFont(ofSize: 14, weight: .regular)
         label.textColor = .secondaryLabel
@@ -32,7 +34,7 @@ class MyAddressesCell: UITableViewCell {
         
         return label
     }()
-    
+    //4
     private lazy var textStackView = {
         let stack = UIStackView(arrangedSubviews: [typeLabel, addressLabel])
         stack.axis = .vertical
@@ -42,8 +44,7 @@ class MyAddressesCell: UITableViewCell {
         
         return stack
     }()
-    
-    
+    // MARK: - Initialization
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super .init(style: style, reuseIdentifier: reuseIdentifier)
         setupViews()
@@ -56,14 +57,24 @@ class MyAddressesCell: UITableViewCell {
     }
 }
 
+    // MARK: - Update UI
 extension MyAddressesCell {
     
-    func setupViews() {
+    func configure (with address: Address) {
+        typeImageView.image = UIImage(systemName: address.type.rawValue)
+        typeLabel.text = address.type.title
+        addressLabel.text = "\(address.street), \(address.house)"
+    }
+}
+    // MARK: - Layout
+extension MyAddressesCell {
+//1
+    private func setupViews() {
         contentView.addSubview(typeImageView)
         contentView.addSubview(textStackView)
     }
-    
-    func setupConstraints() {
+//2
+    private func setupConstraints() {
         typeImageView.snp.makeConstraints { make in
             make.left.equalToSuperview().offset(12)
             make.centerY.equalToSuperview()
@@ -75,17 +86,6 @@ extension MyAddressesCell {
             make.centerY.equalToSuperview()
             make.trailing.equalToSuperview().inset(48)
             }
-    }
-}
-
-extension MyAddressesCell {
-    
-    func configure (with address: Address) {
-        typeImageView.image = UIImage(systemName: address.type.rawValue)
-        
-        typeLabel.text = address.type.title
-        
-        addressLabel.text = "\(address.street), \(address.house)"
     }
 }
 

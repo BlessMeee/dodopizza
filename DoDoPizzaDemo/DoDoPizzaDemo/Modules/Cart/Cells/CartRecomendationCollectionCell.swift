@@ -1,42 +1,42 @@
 import UIKit
 import SnapKit
 
-class CartRecomendationCollectionCell: UICollectionViewCell {
-    
+final class CartRecomendationCollectionCell: UICollectionViewCell {
+    // MARK: - Properties
     static let reuseId = "CartRecomendationCollectionCell"
     
-    var products: [Product] = []
-    
-    let productImage: UIImageView = {
+    // MARK: - UI Components
+    //1
+    private let productImage: UIImageView = {
         let image = UIImageView()
         image.contentMode = .scaleAspectFit
         return image
     }()
-    
-    let nameLabel: UILabel = {
+    //2
+    private let nameLabel: UILabel = {
         let label = UILabel()
         label.font = .boldSystemFont(ofSize: 13)
         label.numberOfLines = 2
         return label
     }()
-    
-    let detailLabel: UILabel = {
+    //3
+    private let detailLabel: UILabel = {
         let label = UILabel()
         label.font = .systemFont(ofSize: 11)
         label.textColor = .systemGray
         label.numberOfLines = 1
         return label
     }()
-    
-    let priceLabel: UILabel = {
+    //4
+    private let priceLabel: UILabel = {
         let label = UILabel()
         label.font = .boldSystemFont(ofSize: 15)
         return label
     }()
     
+    // MARK: - Initialization
     override init(frame: CGRect) {
         super .init(frame: frame)
-        
         setupViews()
         setupConstraints()
     }
@@ -44,21 +44,30 @@ class CartRecomendationCollectionCell: UICollectionViewCell {
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
-    
-    
-    func setupViews() {
+}
+
+    // MARK: - Update UI
+extension CartRecomendationCollectionCell {
+        func update(_ product: Product) {
+            productImage.image = UIImage(named: product.image)
+            nameLabel.text = product.name
+            detailLabel.text = product.options?.first?.values.first
+            priceLabel.text = "\(product.price) р"
+        }
+}
+    // MARK: - Layout
+extension CartRecomendationCollectionCell {
+    private func setupViews() {
         contentView.layer.cornerRadius = 12
         contentView.backgroundColor = .white
         contentView.layer.masksToBounds = true
-        
-        
         contentView.addSubview(productImage)
         contentView.addSubview(nameLabel)
         contentView.addSubview(detailLabel)
         contentView.addSubview(priceLabel)
     }
     
-    func setupConstraints() {
+    private func setupConstraints() {
 
         productImage.snp.makeConstraints { make in
             make.top.equalToSuperview().offset(8)
@@ -81,12 +90,6 @@ class CartRecomendationCollectionCell: UICollectionViewCell {
             make.bottom.equalToSuperview().inset(10)
         }
     }
-    
-    func update(_ product: Product) {
-        productImage.image = UIImage(named: product.image)
-        nameLabel.text = product.name
-        detailLabel.text = product.options?.first?.values.first
-        priceLabel.text = "\(product.price) р"
-    }
-    
 }
+    
+
