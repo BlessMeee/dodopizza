@@ -7,8 +7,11 @@ protocol CategoryServiceProtocol {
 
 final class CategoryService: CategoryServiceProtocol {
     
+    // MARK: - Properties
     private let url = URL(string: "http://localhost:3001/categories")!
-    
+}
+    // MARK: - Public Methods
+extension CategoryService {
     func fetchCategories(completion: @escaping (Result<[Category], Error>) -> Void) {
         URLSession.shared.dataTask(with: url) { data, response, error in
             

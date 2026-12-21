@@ -1,15 +1,14 @@
 import UIKit
 import SnapKit
 
-class DeliveryDetailView: UIView {
-    
+final class DeliveryDetailView: UIView {
+
+    // MARK: - UI Components
     let entranceTextField = DeliveryDetailView.makeTextField(placeholder: "Подъезд")
     let intercomTextField = DeliveryDetailView.makeTextField(placeholder: "Домофон")
     let floorTextField = DeliveryDetailView.makeTextField(placeholder: "Этаж")
     let apartmentTextField = DeliveryDetailView.makeTextField(placeholder: "Квартира")
     let deliveryInstructions = DeliveryDetailView.makeTextField(placeholder: "Комментарий для курьера")
-    
-    
     
     private let firstRowStack: UIStackView = {
         let stack = UIStackView()
@@ -34,7 +33,7 @@ class DeliveryDetailView: UIView {
         
         return stack
     }()
-    
+    // MARK: - Initialization
     override init(frame: CGRect) {
         super .init(frame: frame)
         setupViews()
@@ -46,13 +45,13 @@ class DeliveryDetailView: UIView {
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
-    
 }
 
+// MARK: - Layout
 
 extension DeliveryDetailView {
     
-    func setupViews() {
+    private func setupViews() {
         addSubview(mainStackView)
         
         firstRowStack.addArrangedSubview(entranceTextField)
@@ -64,16 +63,9 @@ extension DeliveryDetailView {
         mainStackView.addArrangedSubview(firstRowStack)
         mainStackView.addArrangedSubview(secondRowStack)
         mainStackView.addArrangedSubview(deliveryInstructions)
-        
-        
-        entranceTextField.delegate = self
-        intercomTextField.delegate = self
-        floorTextField.delegate = self
-        apartmentTextField.delegate = self
-        deliveryInstructions.delegate = self
     }
     
-    func setupConstraints() {
+    private func setupConstraints() {
         mainStackView.snp.makeConstraints { make in
             make.edges.equalToSuperview()
         }
@@ -103,13 +95,4 @@ extension DeliveryDetailView {
         return textField
     }
     
-}
-
-
-extension DeliveryDetailView: UITextFieldDelegate {
-    
-    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
-        textField.resignFirstResponder()
-        return true
-    }
 }

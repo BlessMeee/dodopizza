@@ -1,19 +1,20 @@
 import UIKit
 import SnapKit
 
-class ExtraComponentCollectionCell: UICollectionViewCell {
+final class ExtraComponentCollectionCell: UICollectionViewCell {
+    // MARK: - Properties
     static let reuseId = "ExtraComponentCollectionCell"
-    
-    
-    var imageView: UIImageView = {
+    // MARK: - UI Components
+    //1
+    private let imageView: UIImageView = {
         let image = UIImageView()
         image.contentMode = .scaleAspectFit
         image.clipsToBounds = true
         image.layer.cornerRadius = 12
         return image
     }()
-    
-    var nameLabel: UILabel = {
+    //2
+    private let nameLabel: UILabel = {
         let label = UILabel()
         label.textAlignment = .center
         label.numberOfLines = 0
@@ -21,15 +22,15 @@ class ExtraComponentCollectionCell: UICollectionViewCell {
         
         return label
     }()
-    
-    var cost: UILabel = {
+    //3
+    private let cost: UILabel = {
         let label = UILabel()
         label.textAlignment = .center
         label.font = .systemFont(ofSize: 16, weight: .medium)
         label.numberOfLines = 0
         return label
     }()
-    
+    // MARK: - Initialization
     override init(frame: CGRect) {
         super .init(frame: frame)
         setupViews()
@@ -37,20 +38,32 @@ class ExtraComponentCollectionCell: UICollectionViewCell {
         setupAppearance()
         
     }
-        
     
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
+}
+    // MARK: - Lifecycle
     
+    // MARK: - Event Handler
     
-    func setupViews() {
+    // MARK: - Update UI
+extension ExtraComponentCollectionCell {
+    func update(_ component: ExtraComponent) {
+        imageView.image = UIImage(named: component.image)
+        nameLabel.text = component.name
+        cost.text = "\(component.cost) р"
+    }
+}
+    // MARK: - Layout
+extension ExtraComponentCollectionCell {
+    private func setupViews() {
         contentView.addSubview(imageView)
         contentView.addSubview(nameLabel)
         contentView.addSubview(cost)
     }
     
-    func setupConstraints() {
+    private func setupConstraints() {
         imageView.snp.makeConstraints { make in
             make.top.equalTo(contentView).offset(8)
             make.leading.trailing.equalToSuperview().inset(5)
@@ -68,7 +81,7 @@ class ExtraComponentCollectionCell: UICollectionViewCell {
         }
     }
     
-    func setupAppearance() {
+    private func setupAppearance() {
         contentView.backgroundColor = .white
         contentView.layer.cornerRadius = 12
         
@@ -78,12 +91,7 @@ class ExtraComponentCollectionCell: UICollectionViewCell {
         layer.shadowRadius = 6
         layer.masksToBounds = false
     }
-    
-    func update(_ component: ExtraComponent) {
-        imageView.image = UIImage(named: component.image)
-        nameLabel.text = component.name
-        cost.text = "\(component.cost) р"
-    }
-    
 }
+    
+
 

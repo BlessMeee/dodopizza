@@ -5,9 +5,14 @@ protocol PromoServiceProtocol {
 }
 
 
-final class PromoService {
+final class PromoService: PromoServiceProtocol {
     
+    // MARK: - Properties
     private let url = URL(string: "http://localhost:3001/promos")!
+}
+
+extension PromoService {
+    // MARK: - Public Methods
     
     func fetchPromos (completion: @escaping (Result<[Promo], Error>) -> Void) {
         

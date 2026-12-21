@@ -1,10 +1,10 @@
 import UIKit
 import SnapKit
 
-class PromoInputView: UIView {
+final class PromoInputView: UIView {
     
-    
-    private lazy var promoTextField: UIView = {
+    // MARK: - UI Components
+    private lazy var promoTextField: UITextField = {
         let textField = UITextField()
         
         textField.placeholder = "Промокод"
@@ -18,7 +18,7 @@ class PromoInputView: UIView {
         
         return textField
     }()
-    
+    // MARK: - Initialization
     override init(frame: CGRect) {
         super .init(frame: frame)
         
@@ -30,40 +30,42 @@ class PromoInputView: UIView {
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
-    
-    func setupViews() {
-        backgroundColor = .white
-        
-        addSubview(promoTextField)
-        
-    }
-    
-    func setupConstraints() {
-        promoTextField.snp.makeConstraints { make in
-            make.left.right.equalToSuperview().inset(16)
-            make.top.bottom.equalToSuperview().inset(12)
-        }
-    }
-    
+}
+
+    // MARK: - Update UI
+extension PromoInputView {
     func activate() {
         promoTextField.becomeFirstResponder()
-        
     }
     
     func deactivate() {
         promoTextField.resignFirstResponder()
         isHidden = true
     }
-    
 }
 
-extension PromoInputView: UITextFieldDelegate {
     
+    // MARK: - Layout
+extension PromoInputView {
+    private func setupViews() {
+        backgroundColor = .white
+        addSubview(promoTextField)
+    }
+    
+    private func setupConstraints() {
+        promoTextField.snp.makeConstraints { make in
+            make.left.right.equalToSuperview().inset(16)
+            make.top.bottom.equalToSuperview().inset(12)
+        }
+    }
+}
+
+//MARK: - UITextFieldDelegate
+extension PromoInputView: UITextFieldDelegate {
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
-        
         deactivate()
-        
         return true
     }
 }
+
 

@@ -3,17 +3,17 @@ import SnapKit
 
 
 final class StoryCollectionCell: UICollectionViewCell {
-    
+    // MARK: - Properties
     static let reuseId = "StoryCollection"
     
+    // MARK: - UI Components
     private let storyImageView: UIImageView = {
         let imageView = UIImageView()
         imageView.contentMode = .scaleAspectFill
         imageView.clipsToBounds = true
         return imageView
     }()
-    
-    
+    // MARK: - Initialization
     override init(frame: CGRect) {
         super.init(frame: frame)
         
@@ -22,14 +22,19 @@ final class StoryCollectionCell: UICollectionViewCell {
         setupStyle()
     }
     
-    
-    
-    
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
-    
-    
+}
+
+    // MARK: - Update UI
+extension StoryCollectionCell {
+    func update(_ story: Story) {
+        storyImageView.image = UIImage(named: story.image)
+    }
+}
+    // MARK: - Layout
+extension StoryCollectionCell {
     private func setupViews() {
         contentView.addSubview(storyImageView)
     }
@@ -51,8 +56,5 @@ final class StoryCollectionCell: UICollectionViewCell {
         layer.shadowRadius = 8
         layer.masksToBounds = false
     }
-    
-    func update(_ story: Story) {
-        storyImageView.image = UIImage(named: story.image)
-    }
 }
+

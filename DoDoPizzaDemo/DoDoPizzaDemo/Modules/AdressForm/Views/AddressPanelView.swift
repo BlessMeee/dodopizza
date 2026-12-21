@@ -1,21 +1,23 @@
 import UIKit
 import SnapKit
 
-class AddressPanelView: UIView {
+final class AddressPanelView: UIView {
     
+    // MARK: - Properties
+    private var timer: Timer?
+    private let delayValue: Double = 2.0
+    
+    // MARK: - Callbacks
+    var onSaveButtonTap: (() -> Void)?
     var onAddressChanged: ((String) -> Void)?
+    var onMyAddressTap: (() -> Void)?
     
-    var timer: Timer?
-    var delayValue: Double = 2.0
-    
-    let addressView = AddressView()
+    // MARK: - UI Components
+    private let addressView = AddressView()
     let deliveryDetailView = DeliveryDetailView()
-    let addressHeaderView = AddressHeaderView()
+    private let addressHeaderView = AddressHeaderView()
     let addressTypeView = AddressTypeView()
-    
-    
-    
-    let saveButton = SaveButton()
+    private let saveButton = SaveButton()
     
     private let stackView: UIStackView = {
         let stack = UIStackView()
@@ -26,20 +28,56 @@ class AddressPanelView: UIView {
         stack.isLayoutMarginsRelativeArrangement = true
         return stack
     }()
-    
-    
-    
+    // MARK: - Initialization
     override init(frame: CGRect) {
         super .init(frame: frame)
         
         setupView()
         setupConstraints()
+        observe()
     }
     
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
+}
     
+    // MARK: - Event Handler
+extension AddressPanelView {
+    @objc private func addressTextFieldChanged(_ sender: UITextField) {
+        timer?.invalidate()
+        
+        timer = Timer.scheduledTimer(timeInterval: delayValue, target: self, selector: #selector(timerAction), userInfo: nil, repeats: false)
+    }
+    
+    @objc private func timerAction() {
+        if let addressText = addressView.addressTextField.text {
+            onAddressChanged?(addressText)
+        }
+    }
+}
+    // MARK: - Update UI
+extension AddressPanelView {
+    
+    func update(_ addressText: String) {
+        addressView.addressTextField.text = addressText
+    }
+}
+    // MARK: - Observers
+extension AddressPanelView {
+    private func observe() {
+        addressView.addressTextField.addTarget(self, action: #selector(addressTextFieldChanged(_:)), for: .editingChanged)
+        
+        addressHeaderView.onMyAddressButtonTap = { [weak self] in
+            self?.onMyAddressTap?()
+        }
+        
+        saveButton.addAction(UIAction { [weak self] _ in
+            self?.onSaveButtonTap?() }, for: .touchUpInside)
+    }
+}
+    // MARK: - Layout
+extension AddressPanelView {
     private func setupView() {
         backgroundColor = .systemBackground
         self.addSubview(stackView)
@@ -58,29 +96,12 @@ class AddressPanelView: UIView {
             make.edges.equalTo(self)
         }
     }
-    
-    func update(_ addressText: String) {
-        addressView.addressTextField.text = addressText
-    }
-    
-    func observe() {
-        addressView.addressTextField.addTarget(nil, action: #selector(addressTextFieldChanged(_:)), for: .editingChanged)
-    }
-    
 }
+    
+
+    
+    
+    
 
 
-extension AddressPanelView {
-    @objc func addressTextFieldChanged(_ sender: UITextField) {
-        timer?.invalidate()
-        
-        timer = Timer.scheduledTimer(timeInterval: delayValue, target: self, selector: #selector(timerAction), userInfo: nil, repeats: false)
-    }
-    
-    @objc func timerAction() {
-        if let addressText = addressView.addressTextField.text {
-            onAddressChanged?(addressText)
-        }
-    }
-}
 

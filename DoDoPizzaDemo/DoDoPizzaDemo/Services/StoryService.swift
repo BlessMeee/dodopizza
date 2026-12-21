@@ -1,14 +1,17 @@
 import Foundation
 
 protocol StoryServiceProtocol {
-    func fethStories (completion: @escaping (Result<[Story], Error>) -> Void)
+    func fetchStories (completion: @escaping (Result<[Story], Error>) -> Void)
 }
 
-final class StoryService {
+final class StoryService: StoryServiceProtocol {
     
+    // MARK: - Properties
     private let url = URL(string: "http://localhost:3001/stories")!
-    
-    
+}
+
+    // MARK: - Public Methods
+extension StoryService {
     func fetchStories (completion: @escaping (Result<[Story], Error>) -> Void) {
         
         URLSession.shared.dataTask(with: url) { data, response, error in
