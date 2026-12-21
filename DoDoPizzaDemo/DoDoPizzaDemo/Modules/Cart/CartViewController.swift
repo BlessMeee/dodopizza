@@ -108,6 +108,7 @@ final class CartViewController: UIViewController {
     //MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
+        view.accessibilityIdentifier = "cartScreen"
         
         setupViews()
         setupConstraints()

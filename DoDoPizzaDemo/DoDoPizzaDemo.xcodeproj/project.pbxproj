@@ -10,8 +10,28 @@
 		D0447789307D1F1E00B59E05 /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = D0447788307D1F1E00B59E05 /* SnapKit */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		D0E3625530D955CB009DF2D8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D0447748307D1A9800B59E05 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D044774F307D1A9800B59E05;
+			remoteInfo = DoDoPizzaDemo;
+		};
+		D0E3626630D95FB5009DF2D8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D0447748307D1A9800B59E05 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D044774F307D1A9800B59E05;
+			remoteInfo = DoDoPizzaDemo;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		D0447750307D1A9800B59E05 /* DoDoPizzaDemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DoDoPizzaDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D0E3625130D955CB009DF2D8 /* DoDoPizzaDemoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DoDoPizzaDemoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D0E3626230D95FB5009DF2D8 /* DoDoPizzaDemoUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DoDoPizzaDemoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D0E3626F30D9755F009DF2D8 /* DoDoPizzaDemo.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = DoDoPizzaDemo.xctestplan; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -33,6 +53,16 @@
 			path = DoDoPizzaDemo;
 			sourceTree = "<group>";
 		};
+		D0E3625230D955CB009DF2D8 /* DoDoPizzaDemoTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DoDoPizzaDemoTests;
+			sourceTree = "<group>";
+		};
+		D0E3626330D95FB5009DF2D8 /* DoDoPizzaDemoUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DoDoPizzaDemoUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -42,13 +72,26 @@
 				D0447789307D1F1E00B59E05 /* SnapKit in Frameworks */,
 			);
 		};
+		D0E3624E30D955CB009DF2D8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		D0E3625F30D95FB5009DF2D8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		D0447747307D1A9800B59E05 = {
 			isa = PBXGroup;
 			children = (
+				D0E3626F30D9755F009DF2D8 /* DoDoPizzaDemo.xctestplan */,
 				D0447752307D1A9800B59E05 /* DoDoPizzaDemo */,
+				D0E3625230D955CB009DF2D8 /* DoDoPizzaDemoTests */,
+				D0E3626330D95FB5009DF2D8 /* DoDoPizzaDemoUITests */,
 				D0447751307D1A9800B59E05 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -57,6 +100,8 @@
 			isa = PBXGroup;
 			children = (
 				D0447750307D1A9800B59E05 /* DoDoPizzaDemo.app */,
+				D0E3625130D955CB009DF2D8 /* DoDoPizzaDemoTests.xctest */,
+				D0E3626230D95FB5009DF2D8 /* DoDoPizzaDemoUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -85,6 +130,48 @@
 			productReference = D0447750307D1A9800B59E05 /* DoDoPizzaDemo.app */;
 			productType = "com.apple.product-type.application";
 		};
+		D0E3625030D955CB009DF2D8 /* DoDoPizzaDemoTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D0E3625730D955CB009DF2D8 /* Build configuration list for PBXNativeTarget "DoDoPizzaDemoTests" */;
+			buildPhases = (
+				D0E3624D30D955CB009DF2D8 /* Sources */,
+				D0E3624E30D955CB009DF2D8 /* Frameworks */,
+				D0E3624F30D955CB009DF2D8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D0E3625630D955CB009DF2D8 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				D0E3625230D955CB009DF2D8 /* DoDoPizzaDemoTests */,
+			);
+			name = DoDoPizzaDemoTests;
+			productName = DoDoPizzaDemoTests;
+			productReference = D0E3625130D955CB009DF2D8 /* DoDoPizzaDemoTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		D0E3626130D95FB5009DF2D8 /* DoDoPizzaDemoUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D0E3626830D95FB5009DF2D8 /* Build configuration list for PBXNativeTarget "DoDoPizzaDemoUITests" */;
+			buildPhases = (
+				D0E3625E30D95FB5009DF2D8 /* Sources */,
+				D0E3625F30D95FB5009DF2D8 /* Frameworks */,
+				D0E3626030D95FB5009DF2D8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D0E3626730D95FB5009DF2D8 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				D0E3626330D95FB5009DF2D8 /* DoDoPizzaDemoUITests */,
+			);
+			name = DoDoPizzaDemoUITests;
+			productName = DoDoPizzaDemoUITests;
+			productReference = D0E3626230D95FB5009DF2D8 /* DoDoPizzaDemoUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -97,6 +184,14 @@
 				TargetAttributes = {
 					D044774F307D1A9800B59E05 = {
 						CreatedOnToolsVersion = 27.0;
+					};
+					D0E3625030D955CB009DF2D8 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = D044774F307D1A9800B59E05;
+					};
+					D0E3626130D95FB5009DF2D8 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = D044774F307D1A9800B59E05;
 					};
 				};
 			};
@@ -118,12 +213,24 @@
 			projectRoot = "";
 			targets = (
 				D044774F307D1A9800B59E05 /* DoDoPizzaDemo */,
+				D0E3625030D955CB009DF2D8 /* DoDoPizzaDemoTests */,
+				D0E3626130D95FB5009DF2D8 /* DoDoPizzaDemoUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		D044774E307D1A9800B59E05 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		D0E3624F30D955CB009DF2D8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		D0E3626030D95FB5009DF2D8 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
 			);
@@ -136,7 +243,30 @@
 			files = (
 			);
 		};
+		D0E3624D30D955CB009DF2D8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		D0E3625E30D95FB5009DF2D8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D0E3625630D955CB009DF2D8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D044774F307D1A9800B59E05 /* DoDoPizzaDemo */;
+			targetProxy = D0E3625530D955CB009DF2D8 /* PBXContainerItemProxy */;
+		};
+		D0E3626730D95FB5009DF2D8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D044774F307D1A9800B59E05 /* DoDoPizzaDemo */;
+			targetProxy = D0E3626630D95FB5009DF2D8 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		D0447764307D1A9A00B59E05 /* Debug configuration for PBXNativeTarget "DoDoPizzaDemo" */ = {
@@ -322,6 +452,84 @@
 			};
 			name = Release;
 		};
+		D0E3625830D955CB009DF2D8 /* Debug configuration for PBXNativeTarget "DoDoPizzaDemoTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = blessed.DoDoPizzaDemoTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DoDoPizzaDemo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DoDoPizzaDemo";
+			};
+			name = Debug;
+		};
+		D0E3625930D955CB009DF2D8 /* Release configuration for PBXNativeTarget "DoDoPizzaDemoTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = blessed.DoDoPizzaDemoTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DoDoPizzaDemo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DoDoPizzaDemo";
+			};
+			name = Release;
+		};
+		D0E3626930D95FB5009DF2D8 /* Debug configuration for PBXNativeTarget "DoDoPizzaDemoUITests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = blessed.DoDoPizzaDemoUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = DoDoPizzaDemo;
+			};
+			name = Debug;
+		};
+		D0E3626A30D95FB5009DF2D8 /* Release configuration for PBXNativeTarget "DoDoPizzaDemoUITests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = blessed.DoDoPizzaDemoUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = DoDoPizzaDemo;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -338,6 +546,22 @@
 			buildConfigurations = (
 				D0447764307D1A9A00B59E05 /* Debug configuration for PBXNativeTarget "DoDoPizzaDemo" */,
 				D0447765307D1A9A00B59E05 /* Release configuration for PBXNativeTarget "DoDoPizzaDemo" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		D0E3625730D955CB009DF2D8 /* Build configuration list for PBXNativeTarget "DoDoPizzaDemoTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D0E3625830D955CB009DF2D8 /* Debug configuration for PBXNativeTarget "DoDoPizzaDemoTests" */,
+				D0E3625930D955CB009DF2D8 /* Release configuration for PBXNativeTarget "DoDoPizzaDemoTests" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		D0E3626830D95FB5009DF2D8 /* Build configuration list for PBXNativeTarget "DoDoPizzaDemoUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D0E3626930D95FB5009DF2D8 /* Debug configuration for PBXNativeTarget "DoDoPizzaDemoUITests" */,
+				D0E3626A30D95FB5009DF2D8 /* Release configuration for PBXNativeTarget "DoDoPizzaDemoUITests" */,
 			);
 			defaultConfigurationName = Release;
 		};

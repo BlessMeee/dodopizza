@@ -90,6 +90,7 @@ final class MenuViewController: UIViewController {
             self.addressButtonTap()
             //self.navigateToAddressFormScreen()
         })
+        button.accessibilityIdentifier = "addressButton"
         
         let iconView = UIImageView(
             image: UIImage(systemName: "fork.knife")
@@ -139,12 +140,16 @@ final class MenuViewController: UIViewController {
             self.cartButtonTap()
             //self.navigateToBasketScreen()
         })
+        button.accessibilityIdentifier = "cartButton"
+        
         return button
     }()
     
 //3
     private lazy var tableView: UITableView = {
         let tableView = UITableView()
+        
+        tableView.accessibilityIdentifier = "menuTableView"
 
         tableView.backgroundColor = .white
         tableView.separatorStyle = .none
@@ -467,6 +472,8 @@ extension MenuViewController: UITableViewDelegate, UITableViewDataSource {
                 withIdentifier: ProductCell.reuseId,
                 for: indexPath
             ) as! ProductCell
+            
+            cell.accessibilityIdentifier = "productCell_\(indexPath.row)"
             
             cell.update(products[indexPath.row])
             return cell
