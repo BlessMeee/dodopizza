@@ -1,0 +1,38 @@
+{
+  "configurations" : [
+    {
+      "id" : "D897D38E-47CF-4E30-AB08-8327AEE04B95",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "performanceAntipatternCheckerEnabled" : true,
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:DoDoPizzaDemo.xcodeproj",
+      "identifier" : "D044774F307D1A9800B59E05",
+      "name" : "DoDoPizzaDemo"
+    },
+    "testInteropMode" : "complete"
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:DoDoPizzaDemo.xcodeproj",
+        "identifier" : "D0E3625030D955CB009DF2D8",
+        "name" : "DoDoPizzaDemoTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:DoDoPizzaDemo.xcodeproj",
+        "identifier" : "D0E3626130D95FB5009DF2D8",
+        "name" : "DoDoPizzaDemoUITests"
+      }
+    }
+  ],
+  "version" : 1
+}

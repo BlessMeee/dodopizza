@@ -45,6 +45,7 @@ final class DetailProductViewController: UIViewController {
         let button = UIButton(configuration: configuration, primaryAction: UIAction { [weak self] _ in
             self?.addToCart()
         })
+        button.accessibilityIdentifier = "addButton"
         
         return button
     }()
