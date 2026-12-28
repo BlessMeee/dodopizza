@@ -12,6 +12,12 @@ final class ProductService: ProductServiceProtocol {
     // MARK: - Properties
     private let url = URL(string: "http://localhost:3001/products")!
     private let urlRecommendations = URL(string: "http://localhost:3001/recomendations")!
+    private let session: URLSession
+    
+    //MARK: - Initialization
+    init(session: URLSession = .shared) {
+        self.session = session
+    }
 }
     
     // MARK: - Public Methods
@@ -19,7 +25,7 @@ final class ProductService: ProductServiceProtocol {
         
         func fetchProducts(completion: @escaping (Result<[Product], Error>) -> Void) {
             
-            URLSession.shared.dataTask(with: url) { data, response, error in
+            session.dataTask(with: url) { data, response, error in
                 print(Thread.current)
                 if let error = error {
                     DispatchQueue.main.async {
@@ -53,7 +59,7 @@ final class ProductService: ProductServiceProtocol {
         
         func fetchRecommendations(completion: @escaping (Result <[Product], Error>) -> Void) {
             
-            URLSession.shared.dataTask(with: urlRecommendations) { data, response, error in
+            session.dataTask(with: urlRecommendations) { data, response, error in
                 
                 
                 if let error = error {
