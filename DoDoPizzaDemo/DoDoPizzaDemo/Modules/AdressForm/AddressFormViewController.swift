@@ -228,6 +228,7 @@ extension AddressFormViewController {
 //MARK: - Layout
 extension AddressFormViewController {
     private func setupViews() {
+        view.accessibilityIdentifier = "addressFormViewController"
         view.backgroundColor = .white
         
         view.addSubview(mapView)

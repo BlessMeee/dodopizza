@@ -1,9 +1,16 @@
 import XCTest
+import UIKit
 
 @testable import DoDoPizzaDemo
 
+enum MockError: Error {
+    case networkError
+}
+
 final class MockProductService: ProductServiceProtocol {
     
+    var shouldReturnError = false
+    var products: [Product] = []
     var fetchProductsCalled = false
     var fetchRecommendationsCalled = false
     
@@ -14,7 +21,12 @@ final class MockProductService: ProductServiceProtocol {
     
     func fetchProducts(completion: @escaping (Result<[Product], any Error>) -> Void) {
         fetchProductsCalled = true
-        completion(.success([]))
+        
+        if shouldReturnError == true {
+            completion(.failure(MockError.networkError))
+        } else {
+            completion(.success(products))
+        }
     }
 }
 
@@ -76,9 +88,73 @@ final class MenuViewControllerTests: XCTestCase {
         XCTAssertTrue(productService.fetchProductsCalled)
     }
     
-    func test_viewDidLoad_fetchRecommendations() {
+    func test_viewDidLoad_fetchCategory() {
+        let categoryService = MockCategoryService()
         
+        let sut = MenuViewController(productService: MockProductService(), categoryService: categoryService, promoService: MockPromoService(), storyService: MockStoryService(), cartManager: MockCartManager())
+        
+    //Act
+        sut.loadViewIfNeeded()
+    //Assert
+        XCTAssert(categoryService.fetchCategoryCalled)
     }
+    
+    func test_viewDidLoad_fetchPromo() {
+        let promoService = MockPromoService()
+        
+        let sut = MenuViewController(productService: MockProductService(), categoryService: MockCategoryService(), promoService: promoService, storyService: MockStoryService(), cartManager: MockCartManager())
+        //Act
+        sut.loadViewIfNeeded()
+        //Assert
+        XCTAssert(promoService.fetchPromoCalled)
+    }
+    
+    func test_viewDidLoad_fetchStory() {
+        let storyService = MockStoryService()
+        
+        let sut = MenuViewController(productService: MockProductService(), categoryService: MockCategoryService(), promoService: MockPromoService(), storyService: storyService, cartManager: MockCartManager())
+        //Act
+        sut.loadViewIfNeeded()
+        //Assert
+        XCTAssert(storyService.fetchStoryCalled)
+    }
+    
+    func test_emptyCart_buttonIsHidden() {
+        let cartManager = MockCartManager()
+        cartManager.totalPrice = 0
+        
+        let sut = MenuViewController(productService: MockProductService(), categoryService: MockCategoryService(), promoService: MockPromoService(), storyService: MockStoryService(), cartManager: cartManager)
+        //Act
+        sut.loadViewIfNeeded()
+        //Assert
+        let cartButton = sut.view.subviews
+            .compactMap { $0 as? UIButton }
+            .first { $0.accessibilityIdentifier == "cartButton" }
+        
+        XCTAssertNotNil(cartButton)
+        XCTAssertEqual(cartButton?.isHidden, true)
+    }
+    
+    func test_nonEmptyCart_buttonIsVisible() {
+        //Arrange
+        let cartManager = MockCartManager()
+        cartManager.totalPrice = 599
+        
+        let sut = MenuViewController(productService: MockProductService(), categoryService: CategoryService(), promoService: MockPromoService(), storyService: MockStoryService(), cartManager: cartManager)
+        //Act
+        sut.loadViewIfNeeded()
+        //Assert
+        let cartButton = sut.view.subviews
+            .compactMap { $0 as? UIButton }
+            .first { $0.accessibilityIdentifier == "cartButton" }
+        
+        XCTAssertNotNil(cartButton)
+        XCTAssertEqual(cartButton?.isHidden, false)
+        XCTAssertEqual(cartButton?.configuration?.title, "599 ₽")
+    }
+    
 }
+
+
 
 
